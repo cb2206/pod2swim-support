@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pod2Swim — 隐私政策</title>
+<meta name="description" content="Pod2Swim 的隐私政策。本应用不收集任何个人数据。">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("p2s_theme"); } catch(e){}
+  if (t !== "light" && t !== "dark")
+    t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+  :root {
+    --bg: #f4f9fe; --heading: #0a1f36; --body: #3d5a78; --faint: #5f7891;
+    --link: #1f6cc7; --accent: #1f7ae0;
+    --nav-bg: rgba(244,249,254,0.92); --line: rgba(31,122,224,0.14);
+    --card-bg: #ffffff; --card-border: rgba(31,122,224,0.16); --card-shadow: 0 2px 10px rgba(10,31,54,0.05);
+    --seg-bg: rgba(31,122,224,0.07); --seg-border: rgba(31,122,224,0.18);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(77,163,255,0.28), transparent 70%), #f4f9fe;
+    --icon-shadow: 0 14px 34px rgba(10,31,54,0.25);
+  }
+  html[data-theme="dark"] {
+    --bg: #061225; --heading: #ffffff; --body: #b9d1ec; --faint: #7f9cbd;
+    --link: #9cc4f0; --accent: #4da3ff;
+    --nav-bg: rgba(6,18,37,0.9); --line: rgba(88,166,255,0.14);
+    --card-bg: rgba(255,255,255,0.03); --card-border: rgba(88,166,255,0.16); --card-shadow: none;
+    --seg-bg: rgba(88,166,255,0.08); --seg-border: rgba(88,166,255,0.2);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(31,122,224,0.42), transparent 70%), #061225;
+    --icon-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Sora, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800;
+    letter-spacing: -0.3px; color: var(--heading); font-size: 17px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .navright { display: flex; align-items: center; gap: 16px; }
+  .picker { position: relative; }
+  .picker select {
+    appearance: none; -webkit-appearance: none;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; padding: 7px 30px 7px 14px; cursor: pointer;
+  }
+  .picker::after {
+    content: ""; position: absolute; right: 13px; top: 50%;
+    width: 6px; height: 6px; border-right: 2px solid var(--link);
+    border-bottom: 2px solid var(--link); transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+  .theme-btn {
+    appearance: none; -webkit-appearance: none; font: inherit; font-size: 15px;
+    line-height: 1; cursor: pointer; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .hero {
+    background: var(--hero-bg);
+    text-align: center; padding: 48px 20px 50px;
+  }
+  .hero .icon { width: 76px; height: 76px; border-radius: 18px; display: block;
+    margin: 0 auto 16px; box-shadow: var(--icon-shadow); }
+  .hero h1 { margin: 0 0 6px; font-size: 32px; font-weight: 800;
+    letter-spacing: -1px; color: var(--heading); }
+  .hero .subtitle { margin: 0; font-size: 16px; font-weight: 500; color: var(--body); }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+  .back { display: inline-block; margin-bottom: 22px; font-weight: 600; font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--line); text-align: center;
+    color: var(--faint); font-size: 14px; padding: 28px 20px 52px;
+  }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 8px; font-weight: 600; }
+  footer .mail { display: block; margin: 4px 0 12px; }
+  footer .copy { font-size: 13px; }
+  main { line-height: 1.6; }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 26px 28px;
+    box-shadow: var(--card-shadow);
+  }
+  .card h2 { font-size: 18px; font-weight: 700; margin: 26px 0 8px; color: var(--heading); }
+  .card h2:first-child { margin-top: 0; }
+  .card p { margin: 0 0 14px; color: var(--body); }
+  .card ul { margin: 0 0 14px; padding-left: 20px; color: var(--body); }
+  .card li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon.png" alt="Pod2Swim"> Pod2Swim</a>
+  <span class="navright">
+    <span class="picker"><select aria-label="Language" onchange="if(this.value)location.href=this.value">
+        <option value="../privacy.html">English</option>
+        <option value="../de/privacy.html">Deutsch</option>
+        <option value="../es/privacy.html">Español</option>
+        <option value="../fr/privacy.html">Français</option>
+        <option value="../it/privacy.html">Italiano</option>
+        <option value="../ja/privacy.html">日本語</option>
+        <option value="../pt-br/privacy.html">Português</option>
+        <option value="../zh-hans/privacy.html" selected>简体中文</option>
+      </select></span>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Light / dark">☾</button>
+  </span>
+</nav>
+<script>
+(function(){
+  var b = document.getElementById("theme-toggle");
+  function icon(){ b.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀" : "☾"; }
+  b.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("p2s_theme", next); } catch(e){}
+    icon();
+  });
+  icon();
+})();
+</script>
+
+<header class="hero">
+  <img class="icon" src="../../assets/icon.png" alt="Pod2Swim app icon">
+  <h1>隐私政策</h1>
+  <p class="subtitle">Pod2Swim · 最后更新于 2026年7月20日</p>
+</header>
+
+<main>
+  <a class="back" href="index.html">← 返回支持页面</a>
+  <div class="card">
+    <h2>简要说明</h2>
+    <p>Pod2Swim 不会收集、存储或传输任何个人数据。本应用没有账户系统，没有分析，也没有广告。</p>
+    <h2>保留在你设备上的内容</h2>
+    <p>应用创建的一切内容——你的播客订阅、你的导出队列，以及它下载的音频——都存储在你手机的本地，除非你主动指示（例如把单集复制到你自己的耳机上），否则绝不会离开设备。</p>
+    <h2>网络请求</h2>
+    <p>本应用仅在以下情形发起网络请求：</p><ul><li>当你查找要订阅的播客时，搜索公开的 Apple Podcasts 目录。</li><li>获取你所订阅播客的 RSS 订阅源。</li><li>下载你添加到队列中的单集。</li></ul><p>这些请求会直接发往相应的第三方服务器（Apple 和播客托管方）。没有任何数据经过由开发者运营的服务器，因为根本不存在这样的服务器。</p>
+    <h2>第三方内容</h2>
+    <p>播客订阅源和单集由第三方提供，并受其各自隐私惯例的约束。Pod2Swim 仅获取你所选择的内容；除发起请求在技术上所必需的信息外，它不会与他们分享任何关于你的信息。</p>
+    <h2>儿童隐私</h2>
+    <p>Pod2Swim 不会在知情的情况下收集任何人（包括儿童）的任何信息。</p>
+    <h2>变更</h2>
+    <p>如果本政策发生变更，更新后的版本将连同新的“最后更新”日期一并发布在本页面上。</p>
+    <h2>联系我们</h2>
+    <p>对隐私有疑问？请发送邮件至 <a href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>。</p>
+  </div>
+</main>
+
+<footer>
+  <div class="links">Pod2Swim · <a href="index.html">支持</a> · 隐私政策</div>
+  <a class="mail" href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>
+  <div class="copy">© 2026 Christian Bartels</div>
+</footer>
+</body>
+</html>

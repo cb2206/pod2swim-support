@@ -1,0 +1,5 @@
+# Only served files belong in this repo (GitHub Pages serves every tracked file). Keep these rules.
+.DS_Store
+.porkbun.env
+scripts/.porkbun.env
+__pycache__/

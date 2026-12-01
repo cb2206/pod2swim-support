@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pod2Swim — Suporte</title>
+<meta name="description" content="Ajuda e suporte do Pod2Swim, o app que carrega podcasts no seu fone de natação — para iPhone e Android.">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("p2s_theme"); } catch(e){}
+  if (t !== "light" && t !== "dark")
+    t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+  :root {
+    --bg: #f4f9fe; --heading: #0a1f36; --body: #3d5a78; --faint: #5f7891;
+    --link: #1f6cc7; --accent: #1f7ae0;
+    --nav-bg: rgba(244,249,254,0.92); --line: rgba(31,122,224,0.14);
+    --card-bg: #ffffff; --card-border: rgba(31,122,224,0.16); --card-shadow: 0 2px 10px rgba(10,31,54,0.05);
+    --seg-bg: rgba(31,122,224,0.07); --seg-border: rgba(31,122,224,0.18);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(77,163,255,0.28), transparent 70%), #f4f9fe;
+    --icon-shadow: 0 14px 34px rgba(10,31,54,0.25);
+  }
+  html[data-theme="dark"] {
+    --bg: #061225; --heading: #ffffff; --body: #b9d1ec; --faint: #7f9cbd;
+    --link: #9cc4f0; --accent: #4da3ff;
+    --nav-bg: rgba(6,18,37,0.9); --line: rgba(88,166,255,0.14);
+    --card-bg: rgba(255,255,255,0.03); --card-border: rgba(88,166,255,0.16); --card-shadow: none;
+    --seg-bg: rgba(88,166,255,0.08); --seg-border: rgba(88,166,255,0.2);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(31,122,224,0.42), transparent 70%), #061225;
+    --icon-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Sora, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800;
+    letter-spacing: -0.3px; color: var(--heading); font-size: 17px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .navright { display: flex; align-items: center; gap: 16px; }
+  .picker { position: relative; }
+  .picker select {
+    appearance: none; -webkit-appearance: none;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; padding: 7px 30px 7px 14px; cursor: pointer;
+  }
+  .picker::after {
+    content: ""; position: absolute; right: 13px; top: 50%;
+    width: 6px; height: 6px; border-right: 2px solid var(--link);
+    border-bottom: 2px solid var(--link); transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+  .theme-btn {
+    appearance: none; -webkit-appearance: none; font: inherit; font-size: 15px;
+    line-height: 1; cursor: pointer; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .hero {
+    background: var(--hero-bg);
+    text-align: center; padding: 48px 20px 50px;
+  }
+  .hero .icon { width: 76px; height: 76px; border-radius: 18px; display: block;
+    margin: 0 auto 16px; box-shadow: var(--icon-shadow); }
+  .hero h1 { margin: 0 0 6px; font-size: 32px; font-weight: 800;
+    letter-spacing: -1px; color: var(--heading); }
+  .hero .subtitle { margin: 0; font-size: 16px; font-weight: 500; color: var(--body); }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+  .back { display: inline-block; margin-bottom: 22px; font-weight: 600; font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--line); text-align: center;
+    color: var(--faint); font-size: 14px; padding: 28px 20px 52px;
+  }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 8px; font-weight: 600; }
+  footer .mail { display: block; margin: 4px 0 12px; }
+  footer .copy { font-size: 13px; }
+  section { margin-bottom: 28px; }
+  .sec-h {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+  }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+  }
+  .faq { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq:first-child { padding-top: 0; }
+  .faq:last-child { border-bottom: 0; padding-bottom: 0; }
+  .faq h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--heading); }
+  .faq p { margin: 0; color: var(--body); font-size: 15px; }
+  .contact a.email { font-weight: 700; font-size: 18px; }
+  .video p { margin: 0 0 14px; color: var(--body); font-size: 15px; }
+  .video video {
+    display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto;
+    border-radius: 16px; background: #0e1b2c; box-shadow: var(--card-shadow);
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon.png" alt="Pod2Swim"> Pod2Swim</a>
+  <span class="navright">
+    <span class="picker"><select aria-label="Language" onchange="if(this.value)location.href=this.value">
+        <option value="../index.html">English</option>
+        <option value="../de/index.html">Deutsch</option>
+        <option value="../es/index.html">Español</option>
+        <option value="../fr/index.html">Français</option>
+        <option value="../it/index.html">Italiano</option>
+        <option value="../ja/index.html">日本語</option>
+        <option value="../pt-br/index.html" selected>Português</option>
+        <option value="../zh-hans/index.html">简体中文</option>
+      </select></span>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Light / dark">☾</button>
+  </span>
+</nav>
+<script>
+(function(){
+  var b = document.getElementById("theme-toggle");
+  function icon(){ b.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀" : "☾"; }
+  b.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("p2s_theme", next); } catch(e){}
+    icon();
+  });
+  icon();
+})();
+</script>
+
+<header class="hero">
+  <img class="icon" src="../../assets/icon.png" alt="Pod2Swim app icon">
+  <h1>Suporte do Pod2Swim</h1>
+  <p class="subtitle">Podcasts nos seus fones de natação — ajuda e respostas</p>
+</header>
+
+<main>
+  <a class="back" href="../../">← Voltar para o Pod2Swim</a>
+
+  <section class="contact">
+    <h2 class="sec-h">Contato</h2>
+    <div class="card">
+      <p style="margin:0 0 8px;">Dúvidas, bugs ou ideias de recursos? Mande um e-mail para a gente e responderemos.</p>
+      <a class="email" href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>
+    </div>
+  </section>
+
+  <section id="video-guide">
+    <h2 class="sec-h">Vídeo: configure seus fones (iPhone)</h2>
+    <div class="card video">
+      <p>Um passo a passo rápido (cerca de 80 segundos): confira se o iPhone reconhece os fones, escolha-os no Pod2Swim e copie seus primeiros episódios.</p>
+      <video controls playsinline preload="none" width="1080" height="1826"
+             poster="../../assets/video/headset-setup-pt-br.jpg">
+        <source src="../../assets/video/headset-setup-pt-br.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">Primeiros passos</h2>
+    <div class="card">
+      <div class="faq">
+        <h3>O que o Pod2Swim faz?</h3>
+        <p>Ele carrega episódios de podcast em um <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">Shokz OpenSwim</a> / <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a> — ou em qualquer fone com MP3 player que apareça como armazenamento USB — para você ouvir enquanto nada, onde o Bluetooth não chega. Assine, coloque episódios na fila, e o app os baixa e copia direto nos fones, na ordem de reprodução. O Pod2Swim está disponível para iPhone (iOS 17 ou posterior) e Android (8.0 ou posterior).</p>
+      </div>
+      <div class="faq">
+        <h3>Como coloco episódios nos meus fones?</h3>
+        <p>Assine um podcast, adicione os episódios que quiser à <strong>Fila</strong> e espere os downloads terminarem (cada linha mostra seu status). Depois abra a aba Fila e toque em <strong>Enviar aos fones</strong>.<br><strong>iPhone:</strong> conecte os fones com um <a href="https://amzn.to/43mRukS" target="_blank" rel="nofollow sponsored noopener">adaptador USB‑C ou Lightning</a>; na primeira vez, escolha a pasta dos fones no seletor do app Arquivos e o app vai lembrar dela.<br><strong>Android:</strong> conecte os fones ao telefone com um cabo USB‑C ou adaptador OTG — o Pod2Swim os detecta e pede permissão para abrir a unidade, então toque em Permitir. Se não houver acesso direto, escolha uma vez a pasta dos fones e o app vai lembrar dela.</p>
+      </div>
+      <div class="faq">
+        <h3>Do que eu preciso?</h3>
+        <p>Um <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">Shokz OpenSwim</a> / <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a> (ou qualquer fone com player de MP3 que apareça como armazenamento USB) e conexão com a internet para os downloads.<br><strong>iPhone:</strong> iOS 17 ou posterior e um <a href="https://amzn.to/43mRukS" target="_blank" rel="nofollow sponsored noopener">adaptador USB‑C ou Lightning</a> para que os fones apareçam como armazenamento legível.<br><strong>Android:</strong> Android 8.0 ou posterior e um cabo USB‑C ou adaptador OTG para conectá-los.</p>
+      </div>
+      <div class="faq">
+        <h3>Quanto custa o Pod2Swim?</h3>
+        <p>O Pod2Swim é grátis para baixar e tudo funciona por 7 dias. Depois do teste, uma única compra desbloqueia o app para sempre, sem assinatura. Se você comprou o Pod2Swim quando ele era pago, ele continua desbloqueado automaticamente, sem custo extra.</p>
+      </div>
+      <div class="faq">
+        <h3>Já comprei o Pod2Swim — por que estou sendo cobrado de novo?</h3>
+        <p>Você não deve pagar duas vezes. Sua compra fica vinculada à sua conta da App Store ou Google Play e é restaurada automaticamente ao reinstalar ou configurar um novo aparelho — basta entrar com a mesma conta. Se o app ainda mostrar o teste, abra a tela de desbloqueio e toque em <strong>Restaurar compra</strong>. Se você comprou o Pod2Swim no iPhone quando ele era pago, você é reconhecido automaticamente, sem custo extra.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">Usando o app</h2>
+    <div class="card">
+      <div class="faq">
+        <h3>Substituir tudo vs. Adicionar ao final — qual é a diferença?</h3>
+        <p><strong>Substituir tudo</strong> exclui os arquivos de áudio que já estão nos fones e grava uma playlist nova a partir da sua fila. <strong>Adicionar ao final</strong> mantém o que está lá e acrescenta sua fila depois. Você é perguntado a cada vez, com a opção "não perguntar de novo" que lembra a sua escolha.</p>
+      </div>
+      <div class="faq">
+        <h3>Por que meus episódios não tocam na ordem certa?</h3>
+        <p>O <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a> reproduz os arquivos na ordem em que foram transmitidos, que corresponde aos seus carimbos de data e hora. O Pod2Swim carimba cada arquivo exportado em ordem crescente pela posição na fila, então a posição 1 toca primeiro. Se a ordem ainda parecer errada, exporte novamente com <strong>Substituir tudo</strong> para que os fones comecem com um conjunto limpo.</p>
+      </div>
+      <div class="faq">
+        <h3>Dá para acelerar a reprodução?</h3>
+        <p>Sim. Cada podcast tem um ajuste de velocidade de 0,75× a 2,5×. Quando um episódio é baixado, ele é processado em um arquivo acelerado com o tom preservado, e é esse que será exportado. Defina o padrão para novas assinaturas em Ajustes, ou personalize por podcast na Biblioteca.</p>
+      </div>
+      <div class="faq">
+        <h3>Os fones não são detectados quando toco em Enviar aos fones ou Escanear.</h3>
+        <p>Verifique se os fones estão conectados e ligados.<br><strong>iPhone:</strong> eles devem aparecer em "Locais" no app Arquivos; se a pasta salva não puder ser acessada, o app volta ao seletor do app Arquivos — selecione de novo a pasta ali.<br><strong>Android:</strong> confirme que você tocou em Permitir no aviso de permissão USB (reconecte os fones para vê-lo de novo) e que seu cabo ou adaptador transmite dados, não apenas energia. Alguns adaptadores precisam estar bem encaixados; tente reconectar o cabo.</p>
+      </div>
+      <div class="faq">
+        <h3>Como libero espaço de armazenamento?</h3>
+        <p>Remover um episódio da fila exclui os arquivos baixados dele. Os Ajustes mostram o armazenamento total baixado com um botão <strong>Excluir todos os downloads</strong>, e uma janela de exclusão automática que remove os arquivos exportados um certo número de dias após a exportação (7 dias por padrão).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">Privacidade</h2>
+    <div class="card">
+      <p style="margin:0;">O Pod2Swim não coleta nenhum dado pessoal — sem conta, sem análises, sem anúncios. Tudo fica no seu dispositivo. Leia a <a href="privacy.html">política de privacidade</a> completa.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="links">Pod2Swim · Suporte · <a href="privacy.html">Política de Privacidade</a></div>
+  <a class="mail" href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>
+  <div class="copy">© 2026 Christian Bartels</div>
+</footer>
+</body>
+</html>

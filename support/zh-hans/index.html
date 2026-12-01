@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pod2Swim — 支持</title>
+<meta name="description" content="Pod2Swim 的帮助与支持——这款应用可将播客导入你的游泳耳机，支持 iPhone 和 Android。">
+<link rel="icon" type="image/png" href="../../assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var t = null;
+  try { t = localStorage.getItem("p2s_theme"); } catch(e){}
+  if (t !== "light" && t !== "dark")
+    t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+<style>
+  :root {
+    --bg: #f4f9fe; --heading: #0a1f36; --body: #3d5a78; --faint: #5f7891;
+    --link: #1f6cc7; --accent: #1f7ae0;
+    --nav-bg: rgba(244,249,254,0.92); --line: rgba(31,122,224,0.14);
+    --card-bg: #ffffff; --card-border: rgba(31,122,224,0.16); --card-shadow: 0 2px 10px rgba(10,31,54,0.05);
+    --seg-bg: rgba(31,122,224,0.07); --seg-border: rgba(31,122,224,0.18);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(77,163,255,0.28), transparent 70%), #f4f9fe;
+    --icon-shadow: 0 14px 34px rgba(10,31,54,0.25);
+  }
+  html[data-theme="dark"] {
+    --bg: #061225; --heading: #ffffff; --body: #b9d1ec; --faint: #7f9cbd;
+    --link: #9cc4f0; --accent: #4da3ff;
+    --nav-bg: rgba(6,18,37,0.9); --line: rgba(88,166,255,0.14);
+    --card-bg: rgba(255,255,255,0.03); --card-border: rgba(88,166,255,0.16); --card-shadow: none;
+    --seg-bg: rgba(88,166,255,0.08); --seg-border: rgba(88,166,255,0.2);
+    --hero-bg: radial-gradient(900px 420px at 50% -20%, rgba(31,122,224,0.42), transparent 70%), #061225;
+    --icon-shadow: 0 14px 34px rgba(0,0,0,0.55);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Sora, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--body);
+    background: var(--bg);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800;
+    letter-spacing: -0.3px; color: var(--heading); font-size: 17px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .navright { display: flex; align-items: center; gap: 16px; }
+  .picker { position: relative; }
+  .picker select {
+    appearance: none; -webkit-appearance: none;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; padding: 7px 30px 7px 14px; cursor: pointer;
+  }
+  .picker::after {
+    content: ""; position: absolute; right: 13px; top: 50%;
+    width: 6px; height: 6px; border-right: 2px solid var(--link);
+    border-bottom: 2px solid var(--link); transform: translateY(-65%) rotate(45deg);
+    pointer-events: none;
+  }
+  .theme-btn {
+    appearance: none; -webkit-appearance: none; font: inherit; font-size: 15px;
+    line-height: 1; cursor: pointer; color: var(--link);
+    background: var(--seg-bg); border: 1px solid var(--seg-border);
+    border-radius: 999px; width: 36px; height: 36px;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .hero {
+    background: var(--hero-bg);
+    text-align: center; padding: 48px 20px 50px;
+  }
+  .hero .icon { width: 76px; height: 76px; border-radius: 18px; display: block;
+    margin: 0 auto 16px; box-shadow: var(--icon-shadow); }
+  .hero h1 { margin: 0 0 6px; font-size: 32px; font-weight: 800;
+    letter-spacing: -1px; color: var(--heading); }
+  .hero .subtitle { margin: 0; font-size: 16px; font-weight: 500; color: var(--body); }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 20px 56px; }
+  .back { display: inline-block; margin-bottom: 22px; font-weight: 600; font-size: 14px; }
+  footer {
+    border-top: 1px solid var(--line); text-align: center;
+    color: var(--faint); font-size: 14px; padding: 28px 20px 52px;
+  }
+  footer .links { margin-bottom: 10px; }
+  footer .links a { margin: 0 8px; font-weight: 600; }
+  footer .mail { display: block; margin: 4px 0 12px; }
+  footer .copy { font-size: 13px; }
+  section { margin-bottom: 28px; }
+  .sec-h {
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+  }
+  .card {
+    background: var(--card-bg); border: 1px solid var(--card-border);
+    border-radius: 20px; padding: 22px 24px;
+    box-shadow: var(--card-shadow);
+  }
+  .faq { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq:first-child { padding-top: 0; }
+  .faq:last-child { border-bottom: 0; padding-bottom: 0; }
+  .faq h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--heading); }
+  .faq p { margin: 0; color: var(--body); font-size: 15px; }
+  .contact a.email { font-weight: 700; font-size: 18px; }
+  .video p { margin: 0 0 14px; color: var(--body); font-size: 15px; }
+  .video video {
+    display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto;
+    border-radius: 16px; background: #0e1b2c; box-shadow: var(--card-shadow);
+  }
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon.png" alt="Pod2Swim"> Pod2Swim</a>
+  <span class="navright">
+    <span class="picker"><select aria-label="Language" onchange="if(this.value)location.href=this.value">
+        <option value="../index.html">English</option>
+        <option value="../de/index.html">Deutsch</option>
+        <option value="../es/index.html">Español</option>
+        <option value="../fr/index.html">Français</option>
+        <option value="../it/index.html">Italiano</option>
+        <option value="../ja/index.html">日本語</option>
+        <option value="../pt-br/index.html">Português</option>
+        <option value="../zh-hans/index.html" selected>简体中文</option>
+      </select></span>
+    <button type="button" class="theme-btn" id="theme-toggle" aria-label="Light / dark">☾</button>
+  </span>
+</nav>
+<script>
+(function(){
+  var b = document.getElementById("theme-toggle");
+  function icon(){ b.textContent = document.documentElement.getAttribute("data-theme") === "dark" ? "☀" : "☾"; }
+  b.addEventListener("click", function(){
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    try { localStorage.setItem("p2s_theme", next); } catch(e){}
+    icon();
+  });
+  icon();
+})();
+</script>
+
+<header class="hero">
+  <img class="icon" src="../../assets/icon.png" alt="Pod2Swim app icon">
+  <h1>Pod2Swim 支持</h1>
+  <p class="subtitle">把播客装进你的游泳耳机 — 帮助与解答</p>
+</header>
+
+<main>
+  <a class="back" href="../../">← 返回 Pod2Swim</a>
+
+  <section class="contact">
+    <h2 class="sec-h">联系我们</h2>
+    <div class="card">
+      <p style="margin:0 0 8px;">有疑问、发现问题或有功能建议？给我们发邮件，我们会尽快回复你。</p>
+      <a class="email" href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>
+    </div>
+  </section>
+
+  <section id="video-guide">
+    <h2 class="sec-h">视频指南：设置耳机（iPhone）</h2>
+    <div class="card video">
+      <p>约 80 秒的演示：检查 iPhone 是否识别耳机，在 Pod2Swim 中选择耳机，并复制你的第一批单集。</p>
+      <video controls playsinline preload="none" width="1080" height="1826"
+             poster="../../assets/video/headset-setup-zh-hans.jpg">
+        <source src="../../assets/video/headset-setup-zh-hans.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">快速上手</h2>
+    <div class="card">
+      <div class="faq">
+        <h3>Pod2Swim 是做什么的？</h3>
+        <p>它能将播客单集载入 <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">Shokz OpenSwim</a> / <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a>，或任何可作为 USB 存储挂载的 MP3 播放器耳机——这样你就能在蓝牙无法触及的水下游泳时收听。订阅、把单集加入队列，应用便会下载它们，并按播放顺序直接复制到耳机上。Pod2Swim 支持 iPhone（iOS 17 或更高版本）和 Android（8.0 或更高版本）。</p>
+      </div>
+      <div class="faq">
+        <h3>我该如何把单集放到耳机上？</h3>
+        <p>订阅一档播客，将想听的单集添加到<strong>播放队列</strong>，等待它们下载完成（每行都会显示状态）。然后打开“播放队列”标签页，点击<strong>导出</strong>。<br><strong>iPhone：</strong>用<a href="https://amzn.to/43mRukS" target="_blank" rel="nofollow sponsored noopener">USB‑C 或 Lightning 转接器</a>连接耳机；首次操作时在“文件”选择器中选择耳机的文件夹，之后应用会记住它。<br><strong>Android：</strong>用 USB‑C 数据线或 OTG 转接器把耳机接到手机上——Pod2Swim 会检测到它并请求访问该驱动器的权限，点击“允许”即可。如果无法直接访问，选择一次耳机的文件夹，应用便会记住。</p>
+      </div>
+      <div class="faq">
+        <h3>我需要准备什么？</h3>
+        <p>一副 <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">Shokz OpenSwim</a> / <a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a>（或任何能作为 USB 存储设备挂载的 MP3 播放器耳机），以及用于下载的网络连接。<br><strong>iPhone：</strong>iOS 17 或更高版本，以及一个<a href="https://amzn.to/43mRukS" target="_blank" rel="nofollow sponsored noopener">USB‑C 或 Lightning 转接器</a>，让耳机显示为可读取的存储设备。<br><strong>Android：</strong>Android 8.0 或更高版本，以及用于连接的 USB‑C 数据线或 OTG 转接器。</p>
+      </div>
+      <div class="faq">
+        <h3>Pod2Swim 收费吗？</h3>
+        <p>Pod2Swim 可免费下载，7 天内可使用全部功能。试用结束后，只需一次性购买即可永久解锁，无需订阅。如果你在应用还是付费下载时购买过，应用会自动保持解锁，无需额外付费。</p>
+      </div>
+      <div class="faq">
+        <h3>我已经购买了 Pod2Swim，为什么还要我再次付费？</h3>
+        <p>你无需重复付费。购买与你的 App Store 或 Google Play 账户绑定，重新安装或在新设备上设置时会自动恢复——只需使用同一账户登录即可。如果应用仍显示试用，请打开解锁页面并点击<strong>恢复购买</strong>。如果你在 iPhone 上于付费时期购买过 Pod2Swim，应用会自动识别，无需额外付费。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">使用应用</h2>
+    <div class="card">
+      <div class="faq">
+        <h3>全部替换与追加到末尾 — 有什么区别？</h3>
+        <p><strong>全部替换</strong>会删除耳机上已有的音频文件，并根据你的队列写入一份全新的播放列表。<strong>追加到末尾</strong>则保留原有内容，并把你的队列追加在其后。每次操作都会询问你，并提供“不再询问”选项以记住你的选择。</p>
+      </div>
+      <div class="faq">
+        <h3>为什么我的单集播放顺序不对？</h3>
+        <p><a href="https://shokzsingaporepteltd.pxf.io/QYAGnM" target="_blank" rel="nofollow sponsored noopener">OpenSwim Pro</a> 按文件传输的顺序播放，而这取决于文件的时间戳。Pod2Swim 会按队列位置的升序为每个导出文件打上时间戳，因此位置 1 会最先播放。如果顺序仍然有误，请使用<strong>全部替换</strong>重新导出，让耳机从一组干净的文件开始。</p>
+      </div>
+      <div class="faq">
+        <h3>我可以加快播放速度吗？</h3>
+        <p>可以。每档播客都有一个从 0.75× 到 2.5× 的速度设置。单集下载完成后，会被处理成保留音调的加速文件，导出的就是这个文件。可在“设置”中为新订阅设定默认值，或在“媒体库”中为每档播客单独覆盖。</p>
+      </div>
+      <div class="faq">
+        <h3>点击导出或扫描时检测不到耳机。</h3>
+        <p>请确保耳机已接入并已开机。<br><strong>iPhone：</strong>它应出现在“文件”应用的“位置”下；如果无法访问已保存的文件夹，应用会退回到“文件”选择器——请在那里重新选择文件夹。<br><strong>Android：</strong>确认你在 USB 权限提示中点击了“允许”（重新插拔耳机可再次看到该提示），并确保数据线或转接器能传输数据，而不仅是充电。某些转接器需要插紧；可尝试重新连接线缆。</p>
+      </div>
+      <div class="faq">
+        <h3>我该如何释放存储空间？</h3>
+        <p>从队列中移除单集会删除其已下载的文件。“设置”中会显示已下载内容的总存储量，并提供一个<strong>删除所有下载</strong>按钮，以及一个自动删除时段，可在导出后经过设定的天数后移除已导出的文件（默认 7 天）。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-h">隐私</h2>
+    <div class="card">
+      <p style="margin:0;">Pod2Swim 不收集任何个人数据——没有账户、没有分析、没有广告。一切都保留在你的设备上。阅读完整的<a href="privacy.html">隐私政策</a>。</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="links">Pod2Swim · 支持 · <a href="privacy.html">隐私政策</a></div>
+  <a class="mail" href="mailto:hello@pod2swim.com">hello@pod2swim.com</a>
+  <div class="copy">© 2026 Christian Bartels</div>
+</footer>
+</body>
+</html>
