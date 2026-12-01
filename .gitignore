@@ -1,4 +1,5 @@
-# Only served files belong in this repo (GitHub Pages serves every tracked file). Keep these rules.
+# Only served files belong in this public repo: GitHub Pages serves every tracked file. Keep these rules.
+# Tooling, notes and the commit rules live in the app repo (website/README.md); commit as the GitHub no-reply author.
 .DS_Store
 .porkbun.env
 scripts/.porkbun.env
