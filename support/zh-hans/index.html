@@ -117,6 +117,12 @@
   .faq h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--heading); }
   .faq p { margin: 0; color: var(--body); font-size: 15px; }
   .contact a.email { font-weight: 700; font-size: 18px; }
+  .soon {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--accent); color: #ffffff; font-size: 11px; letter-spacing: 0.5px;
+    white-space: nowrap; vertical-align: 1px;
+  }
+  :root[data-theme="dark"] .soon { color: #04101f; }
   .video p { margin: 0 0 14px; color: var(--body); font-size: 15px; }
   .video video {
     display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto;
@@ -179,6 +185,17 @@
       <video controls playsinline preload="none" width="1080" height="1826"
              poster="../../assets/video/headset-setup-zh-hans.jpg">
         <source src="../../assets/video/headset-setup-zh-hans.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section id="video-trim">
+    <h2 class="sec-h">视频指南：接着听并裁剪单集（iPhone） <span class="soon">即将推出</span></h2>
+    <div class="card video">
+      <p>在 Apple 播客里听到一半？这段约 80 秒的演示介绍如何从停下的位置把单集分享到 Pod2Swim，以及如何剪掉开头和结尾。 <strong>将随下一次更新（1.5 版）推出。</strong></p>
+      <video controls playsinline preload="none" width="1080" height="1826"
+             poster="../../assets/video/trim-episode-zh-hans.jpg">
+        <source src="../../assets/video/trim-episode-zh-hans.mp4" type="video/mp4">
       </video>
     </div>
   </section>

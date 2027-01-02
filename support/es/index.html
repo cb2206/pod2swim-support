@@ -117,6 +117,12 @@
   .faq h3 { margin: 0 0 6px; font-size: 16px; font-weight: 700; color: var(--heading); }
   .faq p { margin: 0; color: var(--body); font-size: 15px; }
   .contact a.email { font-weight: 700; font-size: 18px; }
+  .soon {
+    display: inline-block; padding: 2px 10px; border-radius: 999px;
+    background: var(--accent); color: #ffffff; font-size: 11px; letter-spacing: 0.5px;
+    white-space: nowrap; vertical-align: 1px;
+  }
+  :root[data-theme="dark"] .soon { color: #04101f; }
   .video p { margin: 0 0 14px; color: var(--body); font-size: 15px; }
   .video video {
     display: block; width: 100%; max-width: 340px; height: auto; margin: 0 auto;
@@ -179,6 +185,17 @@
       <video controls playsinline preload="none" width="1080" height="1826"
              poster="../../assets/video/headset-setup-es.jpg">
         <source src="../../assets/video/headset-setup-es.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <section id="video-trim">
+    <h2 class="sec-h">Videotutorial: continúa y recorta un episodio (iPhone) <span class="soon">Próximamente</span></h2>
+    <div class="card video">
+      <p>¿Empezaste un episodio en Apple Podcasts? Este recorrido (unos 80 segundos) muestra cómo compartirlo con Pod2Swim justo donde lo dejaste y cómo recortar el principio y el final. <strong>Llega con la próxima actualización, la versión 1.5.</strong></p>
+      <video controls playsinline preload="none" width="1080" height="1826"
+             poster="../../assets/video/trim-episode-es.jpg">
+        <source src="../../assets/video/trim-episode-es.mp4" type="video/mp4">
       </video>
     </div>
   </section>
